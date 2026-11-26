@@ -5,7 +5,10 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
-vim.opt.clipboard:append("unnamed") -- ヤンクした内容をシステムクリップボードにコピー
+-- ヤンクした内容をシステムクリップボードにコピー
+-- provider は VS Code の clipboard API を使う。pbcopy だと VS Code が spawn した nvim の PATH 次第で掴めないため
+vim.g.clipboard = vim.g.vscode_clipboard
+vim.opt.clipboard:append("unnamedplus")
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.timeoutlen = 300
