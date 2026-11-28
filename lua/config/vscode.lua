@@ -60,6 +60,9 @@ vim.keymap.set("n", "<leader>/", action("workbench.action.findInFiles"), { desc 
 vim.keymap.set("n", "<leader>l", action("turboConsoleLog.displayLogMessage"), { desc = "Insert console.log" })
 vim.keymap.set("n", "<leader>z", action("workbench.action.toggleZenMode"), { desc = "Toggle Zen mode" })
 
+-- a-z マークを VS Code のガターに描く。vscode-neovim は nvim の signcolumn を描画しないため、vscode-marks.lua で decoration を自前で置く
+require("config.vscode-marks").setup()
+
 vim.keymap.set("n", "<localleader>bx", action("workbench.action.closeActiveEditor"), { desc = "Close editor" })
 vim.keymap.set("n", "<localleader>bt", action("workbench.action.showAllEditors"), { desc = "Editors" })
 vim.keymap.set("n", "<localleader>tt", action("workbench.action.terminal.toggleTerminal"), { desc = "Toggle terminal" })
