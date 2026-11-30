@@ -91,10 +91,7 @@ function M.load(name)
     state.current = 0
     state.tour_title = types.get_tour_title(data, name)
 
-    vim.notify(
-      string.format("Tour loaded: %s (%d steps)", state.tour_title, #state.steps),
-      vim.log.levels.INFO
-    )
+    vim.notify(string.format("Tour loaded: %s (%d steps)", state.tour_title, #state.steps), vim.log.levels.INFO)
   else
     vim.notify("Invalid tour file: " .. tour_file, vim.log.levels.ERROR)
   end
