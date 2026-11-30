@@ -23,9 +23,28 @@ git difftool -d main...<branch>      # ブランチ（PR と同じ範囲）
 | `]c` / `[c` | ファイルの中で次 / 前の変更へ |
 | `:qa` | 終わる（元のターミナルに戻る） |
 
-手元の変更を見ているときは、右が実際のファイルなので、そのまま直して `:w` できる。
-
 名前を変えたファイルは「名前を変えた」とは出ず、前の名前が `D`、新しい名前が `A` として別々に並ぶ。
+
+## 読みながら直す・定義に飛ぶ
+
+右のファイルの中身が手元のファイルと同じなら、git は右に実物のファイルを渡す。そのまま直して `:w` でき、`gd` で定義に飛んで `Ctrl+o` で差分に戻れる。中身が違うファイルは一時コピーで、直しても閉じると消える。
+
+| 範囲 | 右に開くもの |
+|---|---|
+| `HEAD`、`origin/main`（手元の変更） | 実物のファイル |
+| `@~1 @`、`main...HEAD`（今のブランチ） | 実物のファイル（まだコミットしていない変更が無ければ） |
+| `main...<別のブランチ>` | そのブランチで手元と違うファイルは一時コピー |
+
+別のブランチや PR を読むときは、先にそのブランチに移ってから開く。
+
+```sh
+git switch <branch>          # PR なら gh pr checkout <番号>
+git difftool -d main...HEAD
+```
+
+## AI と並べて開く（ide review）
+
+herdr の中で `ide review <範囲>` と打つと、左に `git difftool -d <範囲>`、右に AI を並べた tab が開く。範囲は 1 つの引数で書き（`main...`、`<commit>^!` など）、省くと `HEAD`。中身は `~/dotfiles/bash_script/ide.sh`。
 
 ## コミットの指し方
 
@@ -45,6 +64,8 @@ git difftool -d 3482^!
 
 ## 使うための設定（~/.gitconfig）
 
+設定は `~/dotfiles/git/difftool.gitconfig` にあり、`~/dotfiles/setup.sh` が `~/.gitconfig` の `include.path` に足す。中身は次のとおり。
+
 ```ini
 [diff]
 	tool = nvim_difftool
@@ -53,8 +74,6 @@ git difftool -d 3482^!
 [difftool "nvim_difftool"]
 	cmd = nvim -c \"packadd nvim.difftool\" -d \"$LOCAL\" \"$REMOTE\"
 ```
-
-`~/.gitconfig` は dotfiles で管理していないので、別の Mac ではこれを書き足す。
 
 ## 開いているファイルの変わった行（gitsigns）
 
