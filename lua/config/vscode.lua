@@ -64,6 +64,8 @@ vim.keymap.set("n", "<leader>z", action("workbench.action.toggleZenMode"), { des
 local marks = require("config.vscode-marks")
 marks.setup()
 vim.keymap.set("n", "<leader>m", marks.toggle, { desc = "Toggle mark here" })
+-- 一覧は標準の :marks をそのまま呼ぶ。自前の一覧は持たない
+vim.keymap.set("n", "<localleader>ml", "<cmd>marks<CR>", { desc = "List marks" })
 -- m を上書きして、あとの 1 文字を自分で受ける。マーク設定を知らせる autocmd が nvim に無く、打ったあとにガターを描き直せないため
 vim.keymap.set("n", "m", marks.set, { desc = "Set mark" })
 -- ,md のあとの 1 文字でマークを消す。:delmarks だと消したあとに描き直しが要るため
