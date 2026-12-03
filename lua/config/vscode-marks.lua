@@ -3,7 +3,7 @@
 -- 使うのは VS Code の API なので、このファイルは VS Code の中（config/vscode.lua 経由）でだけ読む
 --
 -- 打つのは A-Z のグローバルマークだけにする。a-z はバッファ局所でファイルを跨げず、どの文字を使ったかも覚えていられないため
--- 文字は <leader>m が空いている順に自動で割り振るので、利用者は文字を選ばない。手で選びたいときは m / dm に素の nvim の動きを残してある
+-- 文字は toggle が空いている順に自動で割り振るので、利用者は文字を選ばない。手で選びたいときのために set / delete で素の nvim の動きも残してある
 
 local M = {}
 
@@ -173,37 +173,34 @@ function M.list()
   })
 end
 
+-- 続けて打たれた 1 文字でマークを打ち、描き直す
+function M.set()
+  local char = vim.fn.getcharstr()
+  if not char:match("^%a$") then
+    -- m' や mm など a-z A-Z 以外は nvim の既定の動きに戻す
+    vim.api.nvim_feedkeys("m" .. char, "n", false)
+    return
+  end
+  vim.cmd("normal! m" .. char)
+  M.refresh()
+end
+
+-- 続けて打たれた 1 文字のマークを消し、描き直す。<Space> なら今のバッファの a-z と全ファイルの A-Z を消す
+function M.delete()
+  local char = vim.fn.getcharstr()
+  if char == " " then
+    vim.cmd("delmarks!")
+    vim.cmd("delmarks A-Z")
+  elseif char:match("^%a$") then
+    vim.cmd("delmarks " .. char)
+  else
+    return
+  end
+  M.refresh()
+end
+
+-- キーマップは config/vscode.lua に書く。ここでは描き直しの autocmd とコマンドだけ用意する
 function M.setup()
-  vim.keymap.set("n", "<leader>m", M.toggle, { desc = "Toggle mark here" })
-  vim.keymap.set("n", "<leader>M", M.list, { desc = "List marks" })
-
-  -- m のあとの 1 文字を自分で受けて、マークを打ってから描き直す。マーク設定を知らせる autocmd が nvim に無いため
-  vim.keymap.set("n", "m", function()
-    local char = vim.fn.getcharstr()
-    if not char:match("^%a$") then
-      -- m' や mm など a-z A-Z 以外は nvim の既定の動きに戻す
-      vim.api.nvim_feedkeys("m" .. char, "n", false)
-      return
-    end
-    vim.cmd("normal! m" .. char)
-    M.refresh()
-  end, { desc = "Set mark" })
-
-  -- dm のあとの 1 文字でマークを消す。:delmarks だと消したあとに描き直しが要るため
-  -- dm は d の motion として成立しない組み合わせなので奪っても困らない（マークへの削除は d`a / d'a）
-  vim.keymap.set("n", "dm", function()
-    local char = vim.fn.getcharstr()
-    if char == " " then
-      vim.cmd("delmarks!")
-      vim.cmd("delmarks A-Z")
-    elseif char:match("^%a$") then
-      vim.cmd("delmarks " .. char)
-    else
-      return
-    end
-    M.refresh()
-  end, { desc = "Delete mark" })
-
   vim.api.nvim_create_autocmd({ "BufEnter", "TextChanged", "InsertLeave" }, {
     group = vim.api.nvim_create_augroup("user_vscode_marks", { clear = true }),
     callback = function()

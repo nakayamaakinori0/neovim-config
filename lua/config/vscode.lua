@@ -60,8 +60,16 @@ vim.keymap.set("n", "<leader>/", action("workbench.action.findInFiles"), { desc 
 vim.keymap.set("n", "<leader>l", action("turboConsoleLog.displayLogMessage"), { desc = "Insert console.log" })
 vim.keymap.set("n", "<leader>z", action("workbench.action.toggleZenMode"), { desc = "Toggle Zen mode" })
 
--- a-z マークを VS Code のガターに描く。vscode-neovim は nvim の signcolumn を描画しないため、vscode-marks.lua で decoration を自前で置く
-require("config.vscode-marks").setup()
+-- マークを VS Code のガターに描く。vscode-neovim は nvim の signcolumn を描画しないため、vscode-marks.lua で decoration を自前で置く
+local marks = require("config.vscode-marks")
+marks.setup()
+vim.keymap.set("n", "<leader>m", marks.toggle, { desc = "Toggle mark here" })
+vim.keymap.set("n", "<localleader>ml", marks.list, { desc = "List marks" })
+-- m を上書きして、あとの 1 文字を自分で受ける。マーク設定を知らせる autocmd が nvim に無く、打ったあとにガターを描き直せないため
+vim.keymap.set("n", "m", marks.set, { desc = "Set mark" })
+-- ,md のあとの 1 文字でマークを消す。:delmarks だと消したあとに描き直しが要るため
+-- dm にはしない。標準の d を上書きすることになり、d のあとの入力待ちにも割り込むため
+vim.keymap.set("n", "<localleader>md", marks.delete, { desc = "Delete mark" })
 
 vim.keymap.set("n", "<localleader>bx", action("workbench.action.closeActiveEditor"), { desc = "Close editor" })
 vim.keymap.set("n", "<localleader>bt", action("workbench.action.showAllEditors"), { desc = "Editors" })
