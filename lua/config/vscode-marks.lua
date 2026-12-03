@@ -1,4 +1,4 @@
--- nvim のマークを VS Code のガターに描き、一覧から選んで飛べるようにする
+-- nvim のマークを VS Code のガターに描く。一覧は標準の :marks で見るので、ここでは作らない
 -- vscode-neovim は nvim の signcolumn / extmarks を VS Code 側に描画しないため、vscode.eval から VS Code の API を直接叩いて自前で描く
 -- 使うのは VS Code の API なので、このファイルは VS Code の中（config/vscode.lua 経由）でだけ読む
 --
@@ -40,25 +40,6 @@ for (const m of marks) {
 }
 ]]
 
-local JS_PICK = [[
-const items = (Array.isArray(args.items) ? args.items : []).map((i) => ({
-  label: i.label,
-  description: i.description,
-  detail: i.detail,
-  letter: i.letter,
-}));
-if (items.length === 0) {
-  vscode.window.showInformationMessage("No marks");
-  return null;
-}
-const picked = await vscode.window.showQuickPick(items, {
-  placeHolder: "Marks",
-  matchOnDescription: true,
-  matchOnDetail: true,
-});
-return picked ? picked.letter : null;
-]]
-
 local function vscode_api()
   local ok, api = pcall(require, "vscode")
   return ok and api or nil
@@ -81,21 +62,6 @@ local function global_marks()
     return a.letter < b.letter
   end)
   return marks
-end
-
-local function line_text(file, line)
-  local bufnr = vim.fn.bufnr(file)
-  if bufnr ~= -1 and vim.api.nvim_buf_is_loaded(bufnr) then
-    local lines = vim.fn.getbufline(bufnr, line)
-    if lines[1] then
-      return vim.trim(lines[1])
-    end
-  end
-  local ok, lines = pcall(vim.fn.readfile, file, "", line)
-  if ok and lines[line] then
-    return vim.trim(lines[line])
-  end
-  return ""
 end
 
 function M.refresh()
@@ -144,33 +110,6 @@ function M.toggle()
     end
   end
   vim.notify("No free mark letter (A-Z all used)", vim.log.levels.WARN)
-end
-
-function M.list()
-  local api = vscode_api()
-  if not api then
-    return
-  end
-  local items = {}
-  for _, m in ipairs(global_marks()) do
-    table.insert(items, {
-      letter = m.letter,
-      label = m.letter .. "  " .. line_text(m.file, m.line),
-      description = vim.fn.fnamemodify(m.file, ":~:.") .. ":" .. m.line,
-      detail = nil,
-    })
-  end
-  api.eval_async(JS_PICK, {
-    args = { items = items },
-    callback = function(err, letter)
-      if err or not letter then
-        return
-      end
-      vim.schedule(function()
-        vim.cmd("normal! `" .. letter)
-      end)
-    end,
-  })
 end
 
 -- 続けて打たれた 1 文字でマークを打ち、描き直す
