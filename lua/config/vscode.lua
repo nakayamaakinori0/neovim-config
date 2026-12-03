@@ -55,6 +55,8 @@ vim.keymap.set("n", "<leader>q", action("workbench.action.closeActiveEditor"), {
 
 vim.keymap.set("n", "<leader>e", action("workbench.action.toggleSidebarVisibility"), { desc = "Toggle side bar" })
 vim.keymap.set("n", "<leader>E", action("workbench.files.action.showActiveFileInExplorer"), { desc = "Reveal file" })
+-- 下のパネル（ターミナル・出力・問題など）を、最後に見ていたタブのまま開閉する。,tt はターミナルのタブに切り替えて開閉する
+vim.keymap.set("n", "<leader>p", action("workbench.action.togglePanel"), { desc = "Toggle panel" })
 vim.keymap.set("n", "<leader><space>", action("workbench.action.quickOpen"), { desc = "Find Files" })
 vim.keymap.set("n", "<leader>/", action("workbench.action.findInFiles"), { desc = "Grep" })
 vim.keymap.set("n", "<leader>l", action("turboConsoleLog.displayLogMessage"), { desc = "Insert console.log" })
