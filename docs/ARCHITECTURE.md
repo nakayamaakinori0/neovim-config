@@ -75,7 +75,7 @@ docs/usage/               使い方メモ（<topic>.md）
 | build | `PackChanged` autocmd で、インストール・更新のときにだけ実行する（fzf-native の `make`、treesitter の `:TSUpdate`） |
 | 設定 | `vim.pack.add()` の後に `require("plugins.<name>")` を並べ、各ファイルで `setup()` を呼ぶ |
 
-遅延読み込みはしない。プラグインが 14 個と少なく、起動時間への影響が小さいため。
+遅延読み込みはしない。プラグインが少なく、起動時間への影響が小さいため。
 
 ## 5. LSP と補完
 

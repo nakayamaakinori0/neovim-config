@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## コードベースの概要
 
 Neovim 0.12 の設定。プラグイン管理は本体の `vim.pack`。方針は「本体機能を最大限使い、プラグインは最低限」（`docs/specs/0001-neovim-rearchitecture.md`）。
-構成・プラグイン・キーマップの一覧は `README.md` にある。
+構成は `README.md` にある。プラグインは `lua/config/plugins.lua`、キーマップは `lua/config/keymaps.lua` を読む（一覧は別に持たない）。
 
 ## 開発計画（spec）
 - 新しい開発は `docs/specs/` に spec を Markdown で追加してから進める

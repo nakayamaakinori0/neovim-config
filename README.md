@@ -35,18 +35,7 @@ docs/usage/              # 使い方メモ（<topic>.md）
 
 ## プラグイン
 
-| プラグイン | 用途 |
-|---|---|
-| solarized.nvim | カラースキーム |
-| telescope.nvim（+ plenary, fzf-native） | ファイル検索・grep・バッファ一覧 |
-| gitsigns.nvim | git 差分を行単位で表示 |
-| vim-fugitive | nvim の中で差分を読む・ステージする・履歴をたどる（`:G`、`:Gvdiffsplit`） |
-| vim-surround | 囲み編集 |
-| nvim-lspconfig | LSP サーバーの既定設定 |
-| lazydev.nvim | Neovim の Lua API の補完 |
-| conform.nvim | 整形（保存時、Python 以外） |
-| nvim-treesitter（main） | パーサーのインストールのみ。ハイライトは本体 |
-| which-key.nvim | 押しかけのキーに続くキーマップを一覧表示 |
+一覧は `lua/config/plugins.lua` にある。どの機能を本体とプラグインのどちらが受け持つかは [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) を参照。
 
 補完は本体の `vim.lsp.completion`（入力中に自動表示、`<C-y>` で確定）。ファイラーは netrw のツリー表示（`<leader>e` で左に開閉）。
 
@@ -80,16 +69,3 @@ VS Code の中（vscode-neovim）では `lua/config/vscode.lua` だけを読む�
   "jj": { "command": "vscode-neovim.escape" }
 }
 ```
-
-## 主なキーマップ
-
-| キー | 動作 |
-|---|---|
-| `<leader><space>` / `<leader>/` / `<leader>G` | ファイル検索 / grep / glob 付き grep |
-| `]b` / `[b` / `,bx` | 次 / 前のバッファ（標準） / バッファを閉じる |
-| `,bt` | バッファ一覧（telescope） |
-| `gd` / `gr` / `K` | 定義 / 参照 / ホバー |
-| `]h` / `[h` | 次 / 前のハンク |
-| ターミナルで `git difftool -d <範囲>` | コミット・ブランチ・手元の差分を左右に並べて読む（[使い方](docs/usage/git.md)） |
-| `:G` / `:Gvdiffsplit <相手>` | 変わったファイルの一覧 / 今のファイルを左右に並べて比べる（vim-fugitive） |
-| `v` の中で `an` / `in` | treesitter のノード単位で選択を広げる / 狭める |
