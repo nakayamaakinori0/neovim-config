@@ -19,7 +19,7 @@ spec 0005 で、差分は本体の `nvim.difftool` を `git difftool -d` から�
 
 ## 2. 方針
 
-vim-fugitive を足す。設定もキーマップも足さず、`:G` と `:Gvdiffsplit` をそのまま打つ。
+vim-fugitive を足す。設定は足さない。キーは `<leader>g`（`:G`）だけ張り、`:Gvdiffsplit` などはそのまま打つ。
 
 | 道具 | 使う場面 |
 |---|---|
@@ -33,7 +33,7 @@ vim-fugitive を足す。設定もキーマップも足さず、`:G` と `:Gvdif
 | `git difftool -d` だけで続ける | 上の表の 4 つができない |
 | lazygit.nvim（lazygit を Neovim に重ねて開く） | 試した。lazygit からファイルや左右の diff を開くと、Neovim の中でもう 1 つ Neovim が立ち上がる。元の Neovim に開かせるには、開く処理と diff の画面を自前で書くことになり（`e` だけで 50 行、左右の diff でさらに 40 行）、タイミング待ちも要った |
 | diffview.nvim | ファイルの一覧を並べる画面を足すプラグインで、一覧は quickfix（`:G difftool --name-status`）で足りる |
-| キーマップを足す（`,gg` で `:G` など） | `:G` が 2 打で、キーを足しても短くならない |
+| `:Gvdiffsplit` などにもキーを張る | `:G` の一覧の中で `dv` を押せば同じものが開く |
 
 「プラグインは本体にない機能だけに使う」（spec 0001）には反しない。上の 4 つは本体に無い。
 
@@ -42,6 +42,7 @@ vim-fugitive を足す。設定もキーマップも足さず、`:G` と `:Gvdif
 - [x] `plugins.lua` に `tpope/vim-fugitive` を足す（Vim script のプラグインで `setup()` が無いので、`lua/plugins/` にファイルは作らない。vim-surround と同じ）
 - [x] `docs/usage/git.md` に使い方を足す
 - [x] README と ARCHITECTURE の記述を直す
+- [x] `<leader>g` で `:G` を開く（2026-12-08 追記。最初はキーを張らなかったが、いちばん使う入口なので 1 つだけ張った）
 
 ## 4. 確かめたこと
 

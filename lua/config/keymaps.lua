@@ -52,6 +52,10 @@ vim.keymap.set("n", "<localleader>bt", function()
   require("telescope.builtin").buffers()
 end, { desc = "Buffers" })
 
+-- fugitive の一覧（git status に当たる画面）を開く。ここから dv で左右の diff、s でステージ
+-- :Gvdiffsplit などのほかのコマンドにはキーを張らない。一覧の中のキー（dv）から開けるため
+vim.keymap.set("n", "<leader>g", "<cmd>Git<CR>", { desc = "Git status (fugitive)" })
+
 -- Gitsigns（今いるバッファのハンクに対して動く）
 vim.keymap.set("n", "]h", function()
   require("gitsigns").nav_hunk("next")
