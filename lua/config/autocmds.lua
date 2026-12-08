@@ -8,6 +8,20 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
   command = "checktime",
 })
 
+-- 開いたまま何もしていなくても、外（AI や git）で変わったファイルを 1 秒おきに読み直す（spec 0010）
+-- 上の autocmd だけにはしない。herdr の別の pane で AI が書き換えても nvim にフォーカスの知らせが届かず、読み直されないため
+-- ファイルごとの監視（vim.uv の fs_event）にはしない。開いたバッファごとに監視を張って外す処理が要るわりに、1 秒おきの確認で足りるため
+vim.uv.new_timer():start(
+  1000,
+  1000,
+  vim.schedule_wrap(function()
+    -- コマンドラインを打っている間は確かめない。コマンドラインウィンドウ（q:）の中では checktime がエラーになるため
+    if vim.fn.mode() ~= "c" and vim.fn.getcmdwintype() == "" then
+      vim.cmd("silent! checktime")
+    end
+  end)
+)
+
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup("highlight_yank"),
