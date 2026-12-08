@@ -15,7 +15,7 @@ vim.keymap.set("n", "<leader>e", "<cmd>Lexplore<CR>", { desc = "Toggle file tree
 vim.keymap.set("n", "<localleader>fe", "<cmd>Lexplore %:p:h<CR>", { desc = "File tree (current file dir)" })
 
 -- Esc を押すまで Ctrl+w を効かせ続ける（which-key の Hydra モード）。標準では Ctrl+w は直後の 1 キーにしか効かず、リサイズのたびに押し直すため
-vim.keymap.set("n", "<localleader>wm", function()
+vim.keymap.set("n", "<leader>w", function()
   require("which-key").show({ keys = "<c-w>", loop = true })
 end, { desc = "Window mode (Esc で抜ける)" })
 
@@ -54,7 +54,12 @@ end, { desc = "Buffers" })
 
 -- fugitive の一覧（git status に当たる画面）を開く。ここから dv で左右の diff、s でステージ
 -- :Gvdiffsplit などのほかのコマンドにはキーを張らない。一覧の中のキー（dv）から開けるため
-vim.keymap.set("n", "<leader>g", "<cmd>Git<CR>", { desc = "Git status (fugitive)" })
+-- 高さは中身の行数に合わせ、15 行で止める。そのままだと画面の半分を取り、読んでいるファイルが狭くなるため
+-- winfixheight は付けない。= で差分を一覧の中に開いたとき、Ctrl+w _ などで広げられなくなるため
+vim.keymap.set("n", "<leader>g", function()
+  vim.cmd("Git")
+  vim.cmd.resize(math.min(vim.fn.line("$"), 15))
+end, { desc = "Git status (fugitive)" })
 
 -- Gitsigns（今いるバッファのハンクに対して動く）
 vim.keymap.set("n", "]h", function()
