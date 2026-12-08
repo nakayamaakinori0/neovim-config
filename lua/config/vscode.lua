@@ -35,7 +35,6 @@ vim.keymap.set("n", "L", "$")
 vim.keymap.set("v", "H", "0")
 vim.keymap.set("v", "L", "$")
 vim.keymap.set("n", "<leader>o", "o<Esc>")
-vim.keymap.set("n", "<leader>O", "O<Esc>")
 vim.keymap.set("n", "<leader>r", ":%s///gc<Left><Left><Left><Left>", { desc = "Replace in file" })
 
 -- j / k を、vscode-neovim が VS Code の cursorMove に割り当てている gj / gk に回す。nvim の j / k だと、VS Code で畳んだ範囲に入ると開いてしまうため
@@ -54,7 +53,12 @@ vim.keymap.set("n", "<leader>w", action("workbench.action.files.save"), { desc =
 vim.keymap.set("n", "<leader>q", action("workbench.action.closeActiveEditor"), { desc = "Close editor" })
 
 vim.keymap.set("n", "<leader>e", action("workbench.action.toggleSidebarVisibility"), { desc = "Toggle side bar" })
-vim.keymap.set("n", "<leader>E", action("workbench.files.action.showActiveFileInExplorer"), { desc = "Reveal file" })
+vim.keymap.set(
+  "n",
+  "<localleader>fe",
+  action("workbench.files.action.showActiveFileInExplorer"),
+  { desc = "Reveal file" }
+)
 -- 下のパネル（ターミナル・出力・問題など）を、最後に見ていたタブのまま開閉する。,tt はターミナルのタブに切り替えて開閉する
 vim.keymap.set("n", "<leader>p", action("workbench.action.togglePanel"), { desc = "Toggle panel" })
 vim.keymap.set("n", "<leader><space>", action("workbench.action.quickOpen"), { desc = "Find Files" })
@@ -78,14 +82,12 @@ vim.keymap.set("n", "<localleader>bx", action("workbench.action.closeActiveEdito
 vim.keymap.set("n", "<localleader>bt", action("workbench.action.showAllEditors"), { desc = "Editors" })
 vim.keymap.set("n", "<localleader>tt", action("workbench.action.terminal.toggleTerminal"), { desc = "Toggle terminal" })
 vim.keymap.set("n", "<localleader>fy", action("copyRelativeFilePath"), { desc = "Copy relative file path" })
-vim.keymap.set("n", "<localleader>fY", action("copyFilePath"), { desc = "Copy absolute file path" })
+vim.keymap.set("n", "<localleader>fa", action("copyFilePath"), { desc = "Copy absolute file path" })
 
 vim.keymap.set("n", "]h", action("workbench.action.editor.nextChange"), { desc = "Next Hunk" })
 vim.keymap.set("n", "[h", action("workbench.action.editor.previousChange"), { desc = "Prev Hunk" })
 vim.keymap.set({ "n", "v" }, "<localleader>gs", action("git.stageSelectedRanges"), { desc = "Stage Hunk" })
 vim.keymap.set({ "n", "v" }, "<localleader>gr", action("git.revertSelectedRanges"), { desc = "Reset Hunk" })
-vim.keymap.set("n", "<localleader>gS", action("git.stage"), { desc = "Stage Buffer" })
-vim.keymap.set("n", "<localleader>gR", action("git.clean"), { desc = "Reset Buffer" })
 
 vim.keymap.set("n", "<localleader>cf", action("editor.action.formatDocument"), { desc = "Format file" })
 vim.keymap.set("n", "<localleader>tn", action("codetour.nextTourStep"), { desc = "Next tour step" })
@@ -96,7 +98,6 @@ vim.keymap.set("n", "<localleader>tp", action("codetour.previousTourStep"), { de
 vim.keymap.set("n", "gr", action("editor.action.goToReferences"), { desc = "Goto References" })
 vim.keymap.set("n", "gI", action("editor.action.goToImplementation"), { desc = "Goto Implementation" })
 vim.keymap.set("n", "gD", action("editor.action.revealDeclaration"), { desc = "Goto Declaration" })
-vim.keymap.set("n", "<leader>D", action("editor.action.goToTypeDefinition"), { desc = "Type Definition" })
 vim.keymap.set("n", "<localleader>ds", action("workbench.action.gotoSymbol"), { desc = "Document Symbols" })
 vim.keymap.set("n", "<localleader>ws", action("workbench.action.showAllSymbols"), { desc = "Workspace Symbols" })
 vim.keymap.set("n", "<localleader>rn", action("editor.action.rename"), { desc = "Rename" })
