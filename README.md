@@ -40,6 +40,7 @@ docs/usage/              # 使い方メモ（<topic>.md）
 | solarized.nvim | カラースキーム |
 | telescope.nvim（+ plenary, fzf-native） | ファイル検索・grep・バッファ一覧 |
 | gitsigns.nvim | git 差分を行単位で表示 |
+| vim-fugitive | nvim の中で差分を読む・ステージする・履歴をたどる（`:G`、`:Gvdiffsplit`） |
 | vim-surround | 囲み編集 |
 | nvim-lspconfig | LSP サーバーの既定設定 |
 | lazydev.nvim | Neovim の Lua API の補完 |
@@ -90,4 +91,5 @@ VS Code の中（vscode-neovim）では `lua/config/vscode.lua` だけを読む�
 | `gd` / `gr` / `K` | 定義 / 参照 / ホバー |
 | `]h` / `[h` | 次 / 前のハンク |
 | ターミナルで `git difftool -d <範囲>` | コミット・ブランチ・手元の差分を左右に並べて読む（[使い方](docs/usage/git.md)） |
+| `:G` / `:Gvdiffsplit <相手>` | 変わったファイルの一覧 / 今のファイルを左右に並べて比べる（vim-fugitive） |
 | `v` の中で `an` / `in` | treesitter のノード単位で選択を広げる / 狭める |
