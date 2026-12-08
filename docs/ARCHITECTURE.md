@@ -89,6 +89,8 @@ docs/usage/               使い方メモ（<topic>.md）
 | `vue_ls` | vue | テンプレートと CSS。`<script>` の型は `ts_ls` に転送する |
 | `eslint` | js / ts / vue | プロジェクトの eslint を使う |
 | `lua_ls` | lua | lazydev が Neovim の API を補う |
+| `basedpyright` | python | ホバー・定義・参照・名前の変更・型のエラー。プロジェクトの `.venv` と `pyrightconfig.json` を読む（[spec 0011](specs/0011-python-lsp.md)） |
+| `ruff` | python | 書き方の指摘。プロジェクトの ruff の設定を読む |
 
 Vue ファイルを開いたときの関係:
 
@@ -138,7 +140,7 @@ LSP サーバー・フォーマッター・tree-sitter CLI は **brew で入れ�
 
 | ツール | 使う場所 |
 |---|---|
-| lua-language-server、typescript-language-server、vue-language-server、vscode-langservers-extracted | `lsp.lua` |
+| lua-language-server、typescript-language-server、vue-language-server、vscode-langservers-extracted、basedpyright、ruff | `lsp.lua` |
 | stylua、shfmt、eslint_d | `plugins/conform.lua` |
 | tree-sitter-cli | `plugins/treesitter.lua`（パーサーのビルド） |
 

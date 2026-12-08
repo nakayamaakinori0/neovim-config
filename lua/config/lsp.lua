@@ -31,7 +31,9 @@ vim.lsp.config("lua_ls", {
   },
 })
 
-vim.lsp.enable({ "ts_ls", "vue_ls", "eslint", "lua_ls" })
+-- Python は basedpyright（ホバー・定義・参照・名前の変更）と ruff（書き方の指摘）の 2 つを使う（spec 0011）
+-- mypy は入れない。まとめて型チェックを走らせる道具で、LSP を持たないため（ターミナルで uv run mypy を打つ）
+vim.lsp.enable({ "ts_ls", "vue_ls", "eslint", "lua_ls", "basedpyright", "ruff" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp_attach", { clear = true }),
