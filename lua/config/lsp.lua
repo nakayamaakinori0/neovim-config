@@ -31,6 +31,15 @@ vim.lsp.config("lua_ls", {
   },
 })
 
+-- 既定の recommended は型スタブ由来の「種類が不明」を大量に出す。CI の mypy strict とずれるので pyright 相当に落とす
+vim.lsp.config("basedpyright", {
+  settings = {
+    basedpyright = {
+      analysis = { typeCheckingMode = "standard" },
+    },
+  },
+})
+
 -- Python は basedpyright（ホバー・定義・参照・名前の変更）と ruff（書き方の指摘）の 2 つを使う（spec 0011）
 -- mypy は入れない。まとめて型チェックを走らせる道具で、LSP を持たないため（ターミナルで uv run mypy を打つ）
 vim.lsp.enable({ "ts_ls", "vue_ls", "eslint", "lua_ls", "basedpyright", "ruff" })

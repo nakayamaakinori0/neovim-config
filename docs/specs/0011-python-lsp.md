@@ -42,4 +42,5 @@ agent-cluster の `site-support-agent/backend/app/application/api/routes/orchest
 
 ## 5. 残っていること
 
+- 2026-12-09 追記: basedpyright の既定（`recommended`）は `sa.exc` のような型スタブ由来の「種類が不明」を大量に出し、CI の mypy strict は通るのに警告が残った。`lsp.lua` で `typeCheckingMode = "standard"`（pyright 相当）に落とした。`off` にしなかったのは、本当の型の誤りはエディタで見たいため。mypy は pre-push（`be:pre-push`）で回る
 - Python の整形（保存時、`,cf`）は今のまま変えていない。conform の保存時の整形は Python を外してある
