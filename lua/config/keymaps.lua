@@ -24,34 +24,69 @@ vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle fil
 -- ツリーを開き、今のファイルの行までたどってカーソルを置く
 vim.keymap.set("n", "<localleader>fe", "<cmd>NvimTreeFindFile<CR>", { desc = "File tree (reveal current file)" })
 
--- h / j / k / l でウィンドウの大きさを変え続ける（spec 0012）。標準では Ctrl+w は直後の 1 キーにしか効かず、リサイズのたびに押し直すため
+-- h / j / k / l でウィンドウの大きさを変え、H / J / K / L で隣と入れ替え続ける（spec 0012）。標準では Ctrl+w は直後の 1 キーにしか効かず、そのたびに押し直すため
 -- which-key の Hydra モード（keys = "<c-w>", loop = true）にはしない。Ctrl+w の続きをそのまま流すだけで、h / j / k / l が移動になり、リサイズに付け替えられないため
 -- <C-w>h などを付け替える形にもしない。標準の移動のキーを潰すことになるため
-local resize_commands = {
+
+-- その向きの隣のウィンドウと、表示しているバッファを入れ替える。カーソルは動かしたバッファに付いていく
+-- 標準の Ctrl+w H / J / K / L は使わない。隣と入れ替えるのではなく、ウィンドウを画面の端まで動かして全幅（全高）にするため
+-- Ctrl+w x も使わない。同じ行（列）の次のウィンドウとしか入れ替えられず、向きを選べないため
+local function swap_window(direction)
+  local from = vim.api.nvim_get_current_win()
+  local to = vim.fn.win_getid(vim.fn.winnr(direction))
+  local from_buf, to_buf = vim.api.nvim_win_get_buf(from), vim.api.nvim_win_get_buf(to)
+  -- ファイルツリーや quickfix とは入れ替えない。幅 30 のツリーの枠にファイルが入るなど、枠と中身が合わなくなるため
+  if to == from or vim.bo[from_buf].buftype ~= "" or vim.bo[to_buf].buftype ~= "" then
+    return
+  end
+  local from_view = vim.fn.winsaveview()
+  local to_view = vim.api.nvim_win_call(to, vim.fn.winsaveview)
+  vim.api.nvim_win_set_buf(from, to_buf)
+  vim.api.nvim_win_set_buf(to, from_buf)
+  vim.fn.winrestview(to_view)
+  vim.api.nvim_set_current_win(to)
+  vim.fn.winrestview(from_view)
+end
+
+local window_mode_actions = {
   h = "vertical resize -2",
   l = "vertical resize +2",
   k = "resize -1",
   j = "resize +1",
   ["="] = "wincmd =",
+  H = function()
+    swap_window("h")
+  end,
+  J = function()
+    swap_window("j")
+  end,
+  K = function()
+    swap_window("k")
+  end,
+  L = function()
+    swap_window("l")
+  end,
 }
+local window_mode_hint =
+  "-- WINDOW --  h/l: 幅  j/k: 高さ  =: そろえる  H/J/K/L: 入れ替え  ほかのキー: 抜ける"
 vim.keymap.set("n", "<localleader>wm", function()
   while true do
     vim.cmd.redraw()
-    vim.api.nvim_echo(
-      { { "-- RESIZE --  h/l: 幅  j/k: 高さ  =: そろえる  ほかのキー: 抜ける", "ModeMsg" } },
-      false,
-      {}
-    )
+    vim.api.nvim_echo({ { window_mode_hint, "ModeMsg" } }, false, {})
     -- pcall で囲む。Ctrl+c を押すと getcharstr がエラーを投げ、メッセージが残るため
     local ok, key = pcall(vim.fn.getcharstr)
-    local command = ok and resize_commands[key]
-    if not command then
+    local action = ok and window_mode_actions[key]
+    if not action then
       break
     end
-    vim.cmd(command)
+    if type(action) == "function" then
+      action()
+    else
+      vim.cmd(action)
+    end
   end
   vim.api.nvim_echo({ { "" } }, false, {})
-end, { desc = "Resize mode (h/j/k/l)" })
+end, { desc = "Window mode (resize / swap)" })
 
 -- テンプレートを選んでノートを作る（spec 0014）
 vim.keymap.set("n", "<localleader>nn", function()
