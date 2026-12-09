@@ -68,8 +68,6 @@ vim.keymap.set("n", "<leader>z", action("workbench.action.toggleZenMode"), { des
 
 -- ブックマークは Bookmarks 拡張に任せる。nvim のマークは VS Code のガターに出ず、出すには自前で描く処理が要るため
 vim.keymap.set("n", "<leader>m", action("bookmarks.toggle"), { desc = "Toggle bookmark" })
-vim.keymap.set("n", "<localleader>mn", action("bookmarks.jumpToNext"), { desc = "Next bookmark" })
-vim.keymap.set("n", "<localleader>mp", action("bookmarks.jumpToPrevious"), { desc = "Previous bookmark" })
 vim.keymap.set("n", "<localleader>ml", action("bookmarks.listFromAllFiles"), { desc = "List bookmarks" })
 
 vim.keymap.set("n", "<localleader>bx", action("workbench.action.closeActiveEditor"), { desc = "Close editor" })
