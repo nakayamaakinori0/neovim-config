@@ -98,6 +98,14 @@ vim.keymap.set("n", "<localleader>bx", "<cmd>bdelete<CR>", { desc = "Close curre
 
 vim.keymap.set("n", "<localleader>tt", ":term<CR>", { desc = "Open terminal" })
 
+-- Neovim の :terminal は今のウィンドウを置き換えるので、Vim 版の `:vertical botright terminal` は使わず先に右へ分割する
+vim.keymap.set("n", "<localleader>mp", function()
+  local file = vim.fn.expand("%:p")
+  vim.cmd("botright vsplit")
+  vim.cmd.terminal("leaf -w " .. vim.fn.shellescape(file))
+  vim.cmd.wincmd("p")
+end, { desc = "Markdown preview (leaf)" })
+
 vim.keymap.set("n", "<localleader>fy", function()
   local path = vim.fn.expand("%:.")
   vim.fn.setreg("+", path)
