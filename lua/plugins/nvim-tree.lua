@@ -8,14 +8,7 @@ require("nvim-tree").setup({
   view = {
     width = 30,
   },
-  -- 名前の降順に並べる。日付で始まる名前（ノートや spec）の新しいものを上に出すため
-  sort = {
-    sorter = function(nodes)
-      table.sort(nodes, function(a, b)
-        return a.name > b.name
-      end)
-    end,
-  },
+  -- 並び順は書かない。既定（フォルダが先、名前の昇順、大文字と小文字は区別しない）が VS Code のエクスプローラーと同じため
   on_attach = function(bufnr)
     local api = require("nvim-tree.api")
     api.map.on_attach.default(bufnr)
