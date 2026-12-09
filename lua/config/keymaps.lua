@@ -14,6 +14,35 @@ vim.keymap.set("n", "<leader>e", "<cmd>Lexplore<CR>", { desc = "Toggle file tree
 -- ディレクトリを渡すと、開いていても閉じずにそこへ移る（閉じるのは <leader>e）
 vim.keymap.set("n", "<localleader>fe", "<cmd>Lexplore %:p:h<CR>", { desc = "File tree (current file dir)" })
 
+-- h / j / k / l でウィンドウの大きさを変え続ける（spec 0012）。標準では Ctrl+w は直後の 1 キーにしか効かず、リサイズのたびに押し直すため
+-- which-key の Hydra モード（keys = "<c-w>", loop = true）にはしない。Ctrl+w の続きをそのまま流すだけで、h / j / k / l が移動になり、リサイズに付け替えられないため
+-- <C-w>h などを付け替える形にもしない。標準の移動のキーを潰すことになるため
+local resize_commands = {
+  h = "vertical resize -2",
+  l = "vertical resize +2",
+  k = "resize -1",
+  j = "resize +1",
+  ["="] = "wincmd =",
+}
+vim.keymap.set("n", "<leader>w", function()
+  while true do
+    vim.cmd.redraw()
+    vim.api.nvim_echo(
+      { { "-- RESIZE --  h/l: 幅  j/k: 高さ  =: そろえる  ほかのキー: 抜ける", "ModeMsg" } },
+      false,
+      {}
+    )
+    -- pcall で囲む。Ctrl+c を押すと getcharstr がエラーを投げ、メッセージが残るため
+    local ok, key = pcall(vim.fn.getcharstr)
+    local command = ok and resize_commands[key]
+    if not command then
+      break
+    end
+    vim.cmd(command)
+  end
+  vim.api.nvim_echo({ { "" } }, false, {})
+end, { desc = "Resize mode (h/j/k/l)" })
+
 -- Buffers
 vim.keymap.set("n", "<localleader>bx", "<cmd>bdelete<CR>", { desc = "Close current buffer" })
 
