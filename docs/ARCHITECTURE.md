@@ -12,7 +12,6 @@
 | LSP の起動 | `vim.lsp.config` / `vim.lsp.enable` | 本体 |
 | 補完 | `vim.lsp.completion` | 本体 |
 | ハイライト・インデント | `vim.treesitter` | 本体（パーサーの入手だけ nvim-treesitter） |
-| ファイルツリー | netrw | 本体 |
 | 全文検索からの置換 | `:grep` + quickfix（`:cdo`） | 本体 |
 | コメントアウト | `gc` | 本体 |
 | ファジー検索 | telescope | プラグイン |
@@ -21,6 +20,7 @@
 | nvim の中での差分・ステージ・履歴 | vim-fugitive（[spec 0009](specs/0009-add-vim-fugitive.md)） | プラグイン |
 | 整形 | conform | プラグイン |
 | キーの一覧表示 | which-key | プラグイン |
+| ファイルツリー | nvim-tree と nvim-web-devicons（[spec 0013](specs/0013-restore-nvim-tree-and-ctrl-hjkl.md)） | プラグイン |
 
 ## 2. 起動の流れ
 
@@ -51,7 +51,7 @@ init.lua                  読み込み順だけ
 nvim-pack-lock.json       プラグインのコミットを固定するロックファイル（vim.pack が書く）
 stylua.toml               Lua の整形ルール（スペース 2、列幅 120）
 lua/config/
-  options.lua             オプションと netrw の設定
+  options.lua             オプション
   keymaps.lua             キーマップすべて
   autocmds.lua            オートコマンド（グループ名は user_ で始まる）
   plugins.lua             プラグインの一覧、build 処理、setup ファイルの読み込み
@@ -117,7 +117,7 @@ LSP がバッファにつながると（`LspAttach`）、2 か所で処理が走
 
 | 決まり | 理由 |
 |---|---|
-| 標準のキーを上書きするのは `jj` と `H` / `L` だけ。VS Code の中では `j` / `k`（畳んだ範囲を開かずに動くため）と `m`（マークを打ったあとにガターを描き直すため）も | 標準のキー操作をそのまま覚えるため。上書きするときは理由をコメントに書く |
+| 標準のキーを上書きするのは `jj` と `H` / `L` と `Ctrl+h/j/k/l`（ウィンドウ移動）だけ。VS Code の中では `j` / `k`（畳んだ範囲を開かずに動くため）と `m`（マークを打ったあとにガターを描き直すため）も | 標準のキー操作をそのまま覚えるため。上書きするときは理由をコメントに書く |
 | プラグインの関数は `function() require(...)... end` で包む | keymaps.lua はプラグインより先に読まれるため |
 | LSP のキーは `LspAttach` でバッファごとに張る | 全体に張ると、LSP のないファイルで本体の `gd` などを潰すため |
 | VS Code の中のキーは `config/vscode.lua` に、nvim と同じキーで書く | nvim と VS Code で同じ手癖で操作するため。`jj` だけは `settings.json` の `vscode-neovim.compositeKeys` に書く |

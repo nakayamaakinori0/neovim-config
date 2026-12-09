@@ -1,4 +1,4 @@
--- キーマップはできるだけ標準に寄せる。標準にない独自のキーは jj と H / L だけ
+-- キーマップはできるだけ標準に寄せる。標準にない独自のキーは jj と H / L と Ctrl+h/j/k/l だけ
 -- jj は標準のキーを潰さない（挿入モードで j を 2 回続けて打つことはほぼない）
 vim.keymap.set("i", "jj", "<Esc>")
 -- H / L を残すのは、0 / $ が押しにくい割に、上書きされる標準の H / L（画面の上端 / 下端へ移動）は出番が少ないため
@@ -9,10 +9,17 @@ vim.keymap.set("v", "L", "$")
 vim.keymap.set("n", "<leader>o", "o<Esc>")
 vim.keymap.set("n", "<leader>r", ":%s///gc<Left><Left><Left><Left>", { desc = "Replace in file" })
 
--- ファイラーは本体の netrw。左にツリーを開閉する
-vim.keymap.set("n", "<leader>e", "<cmd>Lexplore<CR>", { desc = "Toggle file tree" })
--- ディレクトリを渡すと、開いていても閉じずにそこへ移る（閉じるのは <leader>e）
-vim.keymap.set("n", "<localleader>fe", "<cmd>Lexplore %:p:h<CR>", { desc = "File tree (current file dir)" })
+-- Ctrl+h/j/k/l でウィンドウ移動。ファイルツリー・エディタ・diff の間を頻繁に行き来するので、2 打の Ctrl+w h では遅い
+-- 潰れる標準のキーは Ctrl+l（再描画。:redraw! で代用）だけで、Ctrl+h/j/k はノーマルモードでは h/j/Enter と同じ
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
+
+-- ファイラーは nvim-tree（spec 0013）。左にツリーを開閉する
+vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file tree" })
+-- ツリーを開き、今のファイルの行までたどってカーソルを置く
+vim.keymap.set("n", "<localleader>fe", "<cmd>NvimTreeFindFile<CR>", { desc = "File tree (reveal current file)" })
 
 -- h / j / k / l でウィンドウの大きさを変え続ける（spec 0012）。標準では Ctrl+w は直後の 1 キーにしか効かず、リサイズのたびに押し直すため
 -- which-key の Hydra モード（keys = "<c-w>", loop = true）にはしない。Ctrl+w の続きをそのまま流すだけで、h / j / k / l が移動になり、リサイズに付け替えられないため

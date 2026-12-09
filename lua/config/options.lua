@@ -50,10 +50,10 @@ vim.opt.winminwidth = 5
 vim.opt.linebreak = true -- 単語の途中で折り返さない（見やすくなる）
 vim.opt.writebackup = false
 
--- netrw をツリー表示にし、nvim-tree のように左に幅 30 で開く
-vim.g.netrw_liststyle = 3
-vim.g.netrw_banner = 0
-vim.g.netrw_winsize = -30
+-- ファイラーは nvim-tree に任せるので、本体の netrw は読み込ませない（spec 0013）
+-- 両方が生きていると、nvim . のようにディレクトリを開いたとき、どちらが開くかが読み込みの順で変わるため
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0

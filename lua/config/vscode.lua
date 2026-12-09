@@ -42,6 +42,12 @@ vim.keymap.set("n", "<leader>r", ":%s///gc<Left><Left><Left><Left>", { desc = "R
 vim.keymap.set("n", "j", "gj", { remap = true })
 vim.keymap.set("n", "k", "gk", { remap = true })
 
+-- Ctrl+w h/j/k/l は vscode-neovim が VS Code のエディタ間の移動に割り当てているので、remap で呼ぶ
+vim.keymap.set("n", "<C-h>", "<C-w>h", { remap = true, desc = "Go to left editor" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { remap = true, desc = "Go to lower editor" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { remap = true, desc = "Go to upper editor" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { remap = true, desc = "Go to right editor" })
+
 -- 保存と閉じるは、:w / :q を打つ形にせず VS Code のコマンドを直接呼ぶ。:q を VS Code のコマンドに置き換える仕組み（AlterCommand）に頼らないため
 vim.keymap.set("n", "<leader>w", action("workbench.action.files.save"), { desc = "Save file" })
 vim.keymap.set("n", "<leader>q", action("workbench.action.closeActiveEditor"), { desc = "Close editor" })
