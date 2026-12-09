@@ -7,6 +7,9 @@ vim.keymap.set("n", "L", "$")
 vim.keymap.set("v", "H", "0")
 vim.keymap.set("v", "L", "$")
 vim.keymap.set("n", "<leader>o", "o<Esc>")
+-- 保存と終了は 1 日に何度も打つので、:w<CR> / :q<CR> の 3 打を 2 打にする
+vim.keymap.set("n", "<leader>w", ":w<cr>", { desc = "Save file" })
+vim.keymap.set("n", "<leader>q", ":q<cr>", { desc = "Quit window" })
 vim.keymap.set("n", "<leader>r", ":%s///gc<Left><Left><Left><Left>", { desc = "Replace in file" })
 
 -- Ctrl+h/j/k/l でウィンドウ移動。ファイルツリー・エディタ・diff の間を頻繁に行き来するので、2 打の Ctrl+w h では遅い
@@ -31,7 +34,7 @@ local resize_commands = {
   j = "resize +1",
   ["="] = "wincmd =",
 }
-vim.keymap.set("n", "<leader>w", function()
+vim.keymap.set("n", "<localleader>wm", function()
   while true do
     vim.cmd.redraw()
     vim.api.nvim_echo(

@@ -7,5 +7,6 @@ require("which-key").setup({
     { "<localleader>g", group = "git" },
     { "<localleader>n", group = "note" },
     { "<localleader>t", group = "tour/terminal" },
+    { "<localleader>w", group = "window/workspace" },
   },
 })
