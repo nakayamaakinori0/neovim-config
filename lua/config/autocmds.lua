@@ -95,3 +95,21 @@ vim.api.nvim_create_autocmd({ "BufReadPre" }, {
     end
   end,
 })
+
+-- fugitive の一覧（:G）の高さを 10 行に固定する。そのままだと画面の半分を取り、読んでいるファイルが狭くなるため
+-- fugitive には高さを決める設定がないので、一覧が開いたときの User FugitiveIndex で詰める
+-- :Git!（プレビューウィンドウで開き、previewheight に従う）は使わない。:G と打って開いたときに効かないため
+-- <leader>g のキーの中でも詰めない。同じく :G と打って開いたときに効かないため
+-- 詰めるのはウィンドウごとに 1 回だけ。一覧は s でステージするたびに読み直され、そのたびに詰めると手で広げた高さが戻るため
+vim.api.nvim_create_autocmd("User", {
+  pattern = "FugitiveIndex",
+  callback = function()
+    if vim.w.fugitive_status_resized then
+      return
+    end
+    vim.w.fugitive_status_resized = true
+    vim.cmd.resize(10)
+    -- ほかのウィンドウを開け閉めしても 10 行のままにする（Ctrl+w + などで手で変えることはできる）
+    vim.wo.winfixheight = true
+  end,
+})

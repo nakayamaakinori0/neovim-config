@@ -128,12 +128,8 @@ end, { desc = "Buffers" })
 
 -- fugitive の一覧（git status に当たる画面）を開く。ここから dv で左右の diff、s でステージ
 -- :Gvdiffsplit などのほかのコマンドにはキーを張らない。一覧の中のキー（dv）から開けるため
--- 高さは中身の行数に合わせ、15 行で止める。そのままだと画面の半分を取り、読んでいるファイルが狭くなるため
--- winfixheight は付けない。= で差分を一覧の中に開いたとき、Ctrl+w _ などで広げられなくなるため
-vim.keymap.set("n", "<leader>g", function()
-  vim.cmd("Git")
-  vim.cmd.resize(math.min(vim.fn.line("$"), 15))
-end, { desc = "Git status (fugitive)" })
+-- 一覧の高さは autocmds.lua で詰めている（:G と打って開いたときにも効かせるため）
+vim.keymap.set("n", "<leader>g", "<cmd>Git<CR>", { desc = "Git status (fugitive)" })
 
 -- Gitsigns（今いるバッファのハンクに対して動く）
 vim.keymap.set("n", "]h", function()
