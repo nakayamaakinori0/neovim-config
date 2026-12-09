@@ -29,7 +29,7 @@ lua/config/
   lsp.lua                # vim.lsp.config / vim.lsp.enable、補完
   vscode.lua             # VS Code の中（vscode-neovim）ではこれだけ読む
 lua/plugins/<name>.lua   # プラグインごとの setup()
-lua/custom/codetour/     # 自作プラグイン
+lua/custom/              # 自作（codetour、note）
 docs/specs/              # 開発計画（NNNN-<title>.md）
 docs/usage/              # 使い方メモ（<topic>.md）
 ```

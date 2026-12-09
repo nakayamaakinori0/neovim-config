@@ -59,6 +59,7 @@ lua/config/
   vscode.lua              VS Code の中（vscode-neovim）の設定すべて。ほかの config とは共通にしない
 lua/plugins/<name>.lua    プラグインごとの setup()。キーマップは書かない
 lua/custom/codetour/      自作プラグイン（.tours/ のツアーを :TourLoad で読む）
+lua/custom/note.lua       テンプレートを選んでノートを作る（,nn。spec 0014）
 docs/specs/               開発計画（NNNN-<title>.md）
 docs/usage/               使い方メモ（<topic>.md）
 ```

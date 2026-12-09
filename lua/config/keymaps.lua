@@ -50,6 +50,11 @@ vim.keymap.set("n", "<leader>w", function()
   vim.api.nvim_echo({ { "" } }, false, {})
 end, { desc = "Resize mode (h/j/k/l)" })
 
+-- テンプレートを選んでノートを作る（spec 0014）
+vim.keymap.set("n", "<localleader>nn", function()
+  require("custom.note").new()
+end, { desc = "New note from template" })
+
 -- Buffers
 vim.keymap.set("n", "<localleader>bx", "<cmd>bdelete<CR>", { desc = "Close current buffer" })
 
