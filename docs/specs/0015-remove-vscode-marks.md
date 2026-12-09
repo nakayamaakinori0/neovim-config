@@ -35,4 +35,4 @@ spec 0008 では Bookmarks 拡張のキー（`<leader>b` / `bn` / `bp`）を移�
 - [x] `lua/config/vscode-marks.lua` を消す
 - [x] `lua/config/vscode.lua` のマークのキーを消し、Bookmarks 拡張を呼ぶキーを張る
 - [x] `docs/usage/mark.md`、`docs/ARCHITECTURE.md`、`CLAUDE.md` を直す
-- [ ] VS Code で動きを確かめる
+- [x] VS Code で動きを確かめる
