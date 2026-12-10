@@ -88,6 +88,19 @@ vim.keymap.set("n", "<localleader>wm", function()
   vim.api.nvim_echo({ { "" } }, false, {})
 end, { desc = "Window mode (resize / swap)" })
 
+-- 今いる行を quickfix の末尾に足す。処理順に場所を積んで ]q / [q で行き来するため（spec 0016）
+-- 列は入れない。列のある項目は、一覧を並べ替えて :cgetbuffer で読み直すと場所が壊れるため
+vim.keymap.set("n", "<leader>m", function()
+  vim.fn.setqflist({
+    {
+      bufnr = vim.api.nvim_get_current_buf(),
+      lnum = vim.fn.line("."),
+      text = vim.trim(vim.api.nvim_get_current_line()),
+    },
+  }, "a")
+  vim.notify("quickfix に足した（" .. #vim.fn.getqflist() .. " 件目）")
+end, { desc = "Add line to quickfix" })
+
 -- テンプレートを選んでノートを作る（spec 0014）
 vim.keymap.set("n", "<localleader>nn", function()
   require("custom.note").new()
