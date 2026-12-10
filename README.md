@@ -38,7 +38,7 @@ docs/usage/              # 使い方メモ（<topic>.md）
 
 一覧は `lua/config/plugins.lua` にある。どの機能を本体とプラグインのどちらが受け持つかは [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) を参照。
 
-補完は本体の `vim.lsp.completion`（入力中に自動表示、`<C-y>` で確定）。ファイラーは nvim-tree（`<leader>e` で左に開閉）。
+補完は本体の `vim.lsp.completion`（入力中に自動表示、`<C-y>` で確定）。ファイラーは oil.nvim（`<leader>e` で今のファイルのディレクトリを開閉）。
 
 ## LSP
 

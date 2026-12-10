@@ -50,7 +50,7 @@ vim.opt.winminwidth = 5
 vim.opt.linebreak = true -- 単語の途中で折り返さない（見やすくなる）
 vim.opt.writebackup = false
 
--- ファイラーは nvim-tree に任せるので、本体の netrw は読み込ませない（spec 0013）
+-- ファイラーは oil.nvim に任せるので、本体の netrw は読み込ませない（spec 0017）
 -- 両方が生きていると、nvim . のようにディレクトリを開いたとき、どちらが開くかが読み込みの順で変わるため
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1

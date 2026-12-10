@@ -20,7 +20,7 @@
 | nvim の中での差分・ステージ・履歴 | vim-fugitive（[spec 0009](specs/0009-add-vim-fugitive.md)） | プラグイン |
 | 整形 | conform | プラグイン |
 | キーの一覧表示 | which-key | プラグイン |
-| ファイルツリー | nvim-tree と nvim-web-devicons（[spec 0013](specs/0013-restore-nvim-tree-and-ctrl-hjkl.md)） | プラグイン |
+| ファイラー | oil.nvim（[spec 0017](specs/0017-replace-nvim-tree-with-oil.md)） | プラグイン |
 
 ## 2. 起動の流れ
 

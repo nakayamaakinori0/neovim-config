@@ -23,7 +23,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
--- 依存の解決はしないので、依存されるもの（plenary、nvim-web-devicons）を先に並べる
+-- 依存の解決はしないので、依存されるもの（plenary）を先に並べる
 vim.pack.add({
   gh("maxmx03/solarized.nvim"),
   gh("nvim-lua/plenary.nvim"),
@@ -37,8 +37,7 @@ vim.pack.add({
   gh("stevearc/conform.nvim"),
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   gh("folke/which-key.nvim"),
-  gh("nvim-tree/nvim-web-devicons"),
-  gh("nvim-tree/nvim-tree.lua"),
+  gh("stevearc/oil.nvim"),
 })
 
 require("plugins.solarized")
@@ -48,5 +47,5 @@ require("plugins.lazydev")
 require("plugins.conform")
 require("plugins.treesitter")
 require("plugins.which-key")
-require("plugins.nvim-tree")
+require("plugins.oil")
 require("plugins.codetour")

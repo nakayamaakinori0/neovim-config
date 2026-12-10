@@ -18,10 +18,14 @@ vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 
--- ファイラーは nvim-tree（spec 0013）。左にツリーを開閉する
-vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file tree" })
--- ツリーを開き、今のファイルの行までたどってカーソルを置く
-vim.keymap.set("n", "<localleader>fe", "<cmd>NvimTreeFindFile<CR>", { desc = "File tree (reveal current file)" })
+-- ファイラーは oil.nvim（spec 0017）。今のファイルのディレクトリを開き、カーソルをそのファイルの行に置く。oil の中で押すと元のバッファに戻る
+vim.keymap.set("n", "<leader>e", function()
+  if vim.bo.filetype == "oil" then
+    require("oil").close()
+  else
+    require("oil").open()
+  end
+end, { desc = "Toggle file explorer (oil)" })
 
 -- h / j / k / l でウィンドウの大きさを変え、H / J / K / L で隣と入れ替え続ける（spec 0012）。標準では Ctrl+w は直後の 1 キーにしか効かず、そのたびに押し直すため
 -- which-key の Hydra モード（keys = "<c-w>", loop = true）にはしない。Ctrl+w の続きをそのまま流すだけで、h / j / k / l が移動になり、リサイズに付け替えられないため
