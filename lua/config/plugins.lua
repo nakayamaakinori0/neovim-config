@@ -38,6 +38,7 @@ vim.pack.add({
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   gh("folke/which-key.nvim"),
   gh("stevearc/oil.nvim"),
+  gh("OXY2DEV/markview.nvim"),
 })
 
 require("plugins.solarized")
@@ -48,4 +49,5 @@ require("plugins.conform")
 require("plugins.treesitter")
 require("plugins.which-key")
 require("plugins.oil")
+require("plugins.markview")
 require("plugins.codetour")

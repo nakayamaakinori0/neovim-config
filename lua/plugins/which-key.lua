@@ -5,6 +5,7 @@ require("which-key").setup({
     { "<localleader>c", group = "code" },
     { "<localleader>f", group = "file" },
     { "<localleader>g", group = "git" },
+    { "<localleader>m", group = "markdown" },
     { "<localleader>n", group = "note" },
     { "<localleader>t", group = "tour/terminal" },
     { "<localleader>w", group = "window/workspace" },
