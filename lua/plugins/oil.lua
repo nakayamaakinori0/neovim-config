@@ -3,6 +3,8 @@
 require("oil").setup({
   -- nvim . のようにディレクトリを開いたら oil で開く。netrw は options.lua で止めている
   default_file_explorer = true,
+  -- ディレクトリの中身が変わったら一覧を読み直す。既定では開いたときに読むだけで、,nn のノートを :w しても一覧に出ないため
+  watch_for_changes = true,
   view_options = {
     -- ドットファイルも出す。nvim-tree と VS Code のエクスプローラーで見えていたため
     show_hidden = true,
