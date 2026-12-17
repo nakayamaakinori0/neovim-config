@@ -31,6 +31,7 @@ vim.pack.add({
   gh("nvim-telescope/telescope-fzf-native.nvim"),
   gh("lewis6991/gitsigns.nvim"),
   gh("tpope/vim-fugitive"),
+  gh("sindrets/diffview.nvim"),
   gh("tpope/vim-surround"),
   gh("neovim/nvim-lspconfig"),
   gh("folke/lazydev.nvim"),
@@ -44,6 +45,7 @@ vim.pack.add({
 require("plugins.solarized")
 require("plugins.telescope")
 require("plugins.gitsigns")
+require("plugins.diffview")
 require("plugins.lazydev")
 require("plugins.conform")
 require("plugins.treesitter")

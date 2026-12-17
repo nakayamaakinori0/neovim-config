@@ -18,6 +18,7 @@
 | 差分を左右に並べて読む | `nvim.difftool`（`git difftool -d` から開く） | 本体 |
 | 行ごとの git の変更表示 | gitsigns | プラグイン |
 | nvim の中での差分・ステージ・履歴 | vim-fugitive（[spec 0009](specs/0009-add-vim-fugitive.md)） | プラグイン |
+| 範囲全体の差分をファイルツリーで読む | diffview.nvim（[spec 0020](specs/0020-add-diffview.md)） | プラグイン |
 | 整形 | conform | プラグイン |
 | キーの一覧表示 | which-key | プラグイン |
 | ファイラー | oil.nvim（[spec 0017](specs/0017-replace-nvim-tree-with-oil.md)） | プラグイン |
