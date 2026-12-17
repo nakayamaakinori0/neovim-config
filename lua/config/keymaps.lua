@@ -108,6 +108,14 @@ end, { desc = "Add line to quickfix" })
 -- :Markview Toggle（大文字）は整形しているすべてのバッファを切り替えるので、今のバッファだけの toggle を使う
 vim.keymap.set("n", "<localleader>mv", "<cmd>Markview toggle<CR>", { desc = "Toggle Markdown view" })
 
+-- 今の窓で leaf（ターミナルの Markdown ビューア）を開いて今のファイルを見る（spec 0021）。leaf の q で終わると戻る
+-- :terminal のあとはノーマルモードなので、キーが leaf に届くように startinsert でターミナルモードに入る
+-- パスはシェルに渡るので shellescape する。%:p のままだと [context] のような名前を zsh がグロブと見てしまう
+vim.keymap.set("n", "<localleader>mp", function()
+  vim.cmd.terminal("leaf --watch " .. vim.fn.shellescape(vim.fn.expand("%:p")))
+  vim.cmd.startinsert()
+end, { desc = "Open leaf preview" })
+
 -- テンプレートを選んでノートを作る（spec 0014）
 vim.keymap.set("n", "<localleader>nn", function()
   require("custom.note").new()

@@ -23,6 +23,7 @@
 | キーの一覧表示 | which-key | プラグイン |
 | ファイラー | oil.nvim（[spec 0017](specs/0017-replace-nvim-tree-with-oil.md)） | プラグイン |
 | Markdown の整形表示 | markview.nvim（[spec 0019](specs/0019-restore-markview.md)） | プラグイン |
+| Markdown を leaf で見る | `:terminal leaf --watch`（`,mp`。[spec 0021](specs/0021-open-leaf-in-terminal.md)） | 本体 |
 
 ## 2. 起動の流れ
 
