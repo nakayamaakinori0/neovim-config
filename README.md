@@ -44,7 +44,7 @@ docs/usage/              # 使い方メモ（<topic>.md）
 
 | 言語 | サーバー |
 |---|---|
-| TypeScript / JavaScript | `ts_ls`（プロジェクトの `node_modules/typescript` を使う） |
+| TypeScript / JavaScript | `ts_ls`（プロジェクトの `node_modules/typescript` を使う。4 系のプロジェクトだけ nvim 専用の TS 5 を使う） |
 | Vue | `vue_ls`（HTML/CSS）+ `ts_ls`（`<script>`） |
 | ESLint | `eslint`（プロジェクトの eslint を使う） |
 | Lua | `lua_ls` |
@@ -52,6 +52,8 @@ docs/usage/              # 使い方メモ（<topic>.md）
 | PHP | `phpantom_lsp` |
 
 TypeScript 7 のプロジェクトと `node_modules` がない場所では `ts_ls` が動かない（tsserver がないため）。理由と移行方針は spec 0001 を参照。
+
+TypeScript 4 系のプロジェクト（ba-xba-frontend の 4.4.4 など）では、nvim の中だけ TS 5 を使う。build と型チェックの結果がずれることがある。理由は spec 0023 を参照。
 
 ## よく使う操作
 

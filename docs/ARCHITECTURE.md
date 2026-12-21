@@ -89,7 +89,7 @@ docs/usage/               使い方メモ（<topic>.md）
 
 | サーバー | 対象 | 中身 |
 |---|---|---|
-| `ts_ls` | ts / js / vue | プロジェクトの `node_modules/typescript` を使う。`.vue` は `@vue/typescript-plugin` 経由 |
+| `ts_ls` | ts / js / vue | プロジェクトの `node_modules/typescript` を使う（5 未満なら `~/.local/share/nvim/tsserver5` の TS 5 に差し替える）。`.vue` は `@vue/typescript-plugin` 経由 |
 | `vue_ls` | vue | テンプレートと CSS。`<script>` の型は `ts_ls` に転送する |
 | `eslint` | js / ts / vue | プロジェクトの eslint を使う |
 | `lua_ls` | lua | lazydev が Neovim の API を補う |
@@ -105,6 +105,7 @@ Vue ファイルを開いたときの関係:
  │     └─ <script> の型の問い合わせ ──→ ts_ls
  └─ ts_ls ────── @vue/typescript-plugin（brew の vue-language-server 同梱）
                   └─ プロジェクトの node_modules/typescript
+                     （5 未満なら ~/.local/share/nvim/tsserver5 の TS 5）
 ```
 
 LSP がバッファにつながると（`LspAttach`）、2 か所で処理が走る。
@@ -115,6 +116,8 @@ LSP がバッファにつながると（`LspAttach`）、2 か所で処理が走
 | `keymaps.lua` | `lsp_keymaps` | `gd` / `gr` などのキーマップを、そのバッファにだけ張る |
 
 **制約**: TypeScript 7 のプロジェクトと、`node_modules` がない場所では `ts_ls` が動かない（tsserver がないため）。TS 7.1 で `tsc --lsp` に移るかを検討する（spec 0001）。
+
+**TS 4 系のプロジェクト**: brew の vue-language-server 3 系の `@vue/typescript-plugin` は TS 5 以上が前提で、TS 4 の tsserver では `getDocumentHighlights` などが落ちる。`ts_ls` の `before_init` でプロジェクトの `node_modules/typescript/package.json` のメジャーバージョンを読み、5 未満のときだけ `tsserver.path` を TS 5 に向ける。常に差し替えないのは、ふだんは CI と同じバージョンで型チェックしたいため。代わりに、TS 4 系のプロジェクトでは nvim と build の型チェック結果がずれることがある（spec 0023）。
 
 ## 6. キーマップ
 

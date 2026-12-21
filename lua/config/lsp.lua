@@ -13,6 +13,20 @@ vim.diagnostic.config({
 local vue_plugin =
   "/opt/homebrew/opt/vue-language-server/libexec/lib/node_modules/@vue/language-server/node_modules/@vue/typescript-plugin"
 
+-- プロジェクトの TS が 5 未満のときだけ ~/.local/share/nvim/tsserver5 の TS 5 に差し替える
+-- 全部差し替えないのは、ふだんは CI と同じバージョンで型チェックしたいため
+-- @vue/typescript-plugin（Volar 3）は TS 4 の tsserver で getDocumentHighlights などが落ちる
+local tsserver5 = vim.fn.expand("~/.local/share/nvim/tsserver5/node_modules/typescript/lib")
+
+local function project_ts_major(root_dir)
+  local ok, lines = pcall(vim.fn.readfile, root_dir .. "/node_modules/typescript/package.json")
+  if not ok then
+    return nil
+  end
+  local version = table.concat(lines, "\n"):match('"version"%s*:%s*"(%d+)%.')
+  return tonumber(version)
+end
+
 vim.lsp.config("ts_ls", {
   init_options = {
     plugins = {
@@ -20,6 +34,12 @@ vim.lsp.config("ts_ls", {
     },
   },
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
+  before_init = function(params, config)
+    local major = config.root_dir and project_ts_major(config.root_dir)
+    if major and major < 5 then
+      params.initializationOptions.tsserver = { path = tsserver5 }
+    end
+  end,
 })
 
 vim.lsp.config("lua_ls", {
