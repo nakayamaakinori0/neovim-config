@@ -12,7 +12,7 @@ Neovim 本体の機能を最大限使い、プラグインは最低限にした�
 ```sh
 brew install neovim tree-sitter-cli \
   lua-language-server typescript typescript-language-server vue-language-server vscode-langservers-extracted \
-  basedpyright ruff \
+  basedpyright ruff phpantom-lsp \
   stylua shfmt prettier eslint eslint_d
 ```
 
@@ -49,6 +49,7 @@ docs/usage/              # 使い方メモ（<topic>.md）
 | ESLint | `eslint`（プロジェクトの eslint を使う） |
 | Lua | `lua_ls` |
 | Python | `basedpyright`（ホバー・定義・型のエラー）+ `ruff`（書き方の指摘） |
+| PHP | `phpantom_lsp` |
 
 TypeScript 7 のプロジェクトと `node_modules` がない場所では `ts_ls` が動かない（tsserver がないため）。理由と移行方針は spec 0001 を参照。
 

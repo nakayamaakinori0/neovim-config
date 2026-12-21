@@ -95,6 +95,7 @@ docs/usage/               使い方メモ（<topic>.md）
 | `lua_ls` | lua | lazydev が Neovim の API を補う |
 | `basedpyright` | python | ホバー・定義・参照・名前の変更・型のエラー。プロジェクトの `.venv` と `pyrightconfig.json` を読む（[spec 0011](specs/0011-python-lsp.md)） |
 | `ruff` | python | 書き方の指摘。プロジェクトの ruff の設定を読む |
+| `phpantom_lsp` | php | ホバー・定義・参照（[spec 0022](specs/0022-php-lsp.md)） |
 
 Vue ファイルを開いたときの関係:
 

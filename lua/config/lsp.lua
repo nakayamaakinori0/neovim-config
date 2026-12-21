@@ -42,7 +42,8 @@ vim.lsp.config("basedpyright", {
 
 -- Python は basedpyright（ホバー・定義・参照・名前の変更）と ruff（書き方の指摘）の 2 つを使う（spec 0011）
 -- mypy は入れない。まとめて型チェックを走らせる道具で、LSP を持たないため（ターミナルで uv run mypy を打つ）
-vim.lsp.enable({ "ts_ls", "vue_ls", "eslint", "lua_ls", "basedpyright", "ruff" })
+-- PHP は brew で入る phpantom_lsp を使う（intelephense と phpactor は brew に無い。spec 0022）
+vim.lsp.enable({ "ts_ls", "vue_ls", "eslint", "lua_ls", "basedpyright", "ruff", "phpantom_lsp" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp_attach", { clear = true }),
