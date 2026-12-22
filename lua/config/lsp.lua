@@ -42,6 +42,18 @@ vim.lsp.config("ts_ls", {
   end,
 })
 
+vim.lsp.config("eslint", {
+  settings = {
+    options = {
+      overrideConfig = {
+        rules = {
+          ["max-len"] = { "warn", { code = 80, ignoreComments = true, ignoreUrls = true } },
+        },
+      },
+    },
+  },
+})
+
 vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
