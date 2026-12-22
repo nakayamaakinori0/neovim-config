@@ -14,6 +14,12 @@ vim.api.nvim_create_autocmd("PackChanged", {
     end
     if name == "telescope-fzf-native.nvim" then
       vim.system({ "make" }, { cwd = ev.data.path }):wait()
+    elseif name == "markdown-preview.nvim" then
+      -- Node 同梱のビルド済みバイナリを落とす。npm で入れると Node のバージョンに依存するため
+      if not ev.data.active then
+        vim.cmd.packadd("markdown-preview.nvim")
+      end
+      vim.fn["mkdp#util#install"]()
     elseif name == "nvim-treesitter" then
       if not ev.data.active then
         vim.cmd.packadd("nvim-treesitter")
@@ -40,6 +46,7 @@ vim.pack.add({
   gh("folke/which-key.nvim"),
   gh("stevearc/oil.nvim"),
   gh("OXY2DEV/markview.nvim"),
+  gh("iamcco/markdown-preview.nvim"),
 })
 
 require("plugins.solarized")
@@ -52,4 +59,5 @@ require("plugins.treesitter")
 require("plugins.which-key")
 require("plugins.oil")
 require("plugins.markview")
+require("plugins.markdown-preview")
 require("plugins.codetour")
