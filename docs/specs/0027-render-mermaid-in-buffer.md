@@ -30,7 +30,7 @@ snacks.nvim の image を使い、Markdown の ```` ```mermaid ```` ブロック
 | `mmdc` で PNG にして `chafa` で出す | Claude Code の `!` の出力は画像にならず、毎回別のペインで打つ手間がある |
 | markdown-preview.nvim | ターミナルから目が離れる |
 
-ふだんの Markdown は markview（`,mv`）、図は snacks で足りるので、leaf（`,mp`、spec 0021・0024）と markdown-preview.nvim（spec 0025）は消す。
+ふだんの Markdown は markview（`,mv`）、図は snacks で足りるので、leaf（`,mp`、spec 0021・0024）と markdown-preview.nvim（spec 0025）は消す。markdown-preview.nvim は spec 0028 で `,mp` に戻した。
 
 ### 依存
 

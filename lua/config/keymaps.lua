@@ -108,6 +108,8 @@ end, { desc = "Add line to quickfix" })
 -- :Markview Toggle（大文字）は整形しているすべてのバッファを切り替えるので、今のバッファだけの toggle を使う
 vim.keymap.set("n", "<localleader>mv", "<cmd>Markview toggle<CR>", { desc = "Toggle Markdown view" })
 
+vim.keymap.set("n", "<localleader>mp", "<cmd>MarkdownPreviewToggle<CR>", { desc = "Toggle browser preview" })
+
 -- テンプレートを選んでノートを作る（spec 0014）
 vim.keymap.set("n", "<localleader>nn", function()
   require("custom.note").new()

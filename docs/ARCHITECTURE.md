@@ -23,6 +23,7 @@
 | キーの一覧表示 | which-key | プラグイン |
 | ファイラー | oil.nvim（[spec 0017](specs/0017-replace-nvim-tree-with-oil.md)） | プラグイン |
 | Markdown の整形表示 | markview.nvim（[spec 0019](specs/0019-restore-markview.md)） | プラグイン |
+| Markdown をブラウザで見る | markdown-preview.nvim（`,mp`。[spec 0028](specs/0028-restore-markdown-preview-on-mp.md)） | プラグイン |
 | Mermaid の図をバッファの中に画像で出す | snacks.nvim の image + mermaid-cli（[spec 0027](specs/0027-render-mermaid-in-buffer.md)） | プラグイン |
 
 ## 2. 起動の流れ

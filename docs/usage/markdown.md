@@ -13,3 +13,11 @@ Markdown は Neovim で書く。
 ## Mermaid の図を見る（snacks.nvim）
 
 ```` ```mermaid ```` ブロックにカーソルを置くと、図が画像で float に出る。mermaid-cli（`mmdc`）で PNG にするので、配置は GitHub などの mermaid と同じになる（spec 0027）。
+
+## ブラウザで見る（markdown-preview.nvim）
+
+| キー | 動作 |
+|---|---|
+| `,mp` | 今のファイルをブラウザでプレビューする／閉じる（`:MarkdownPreviewToggle`） |
+
+保存しなくても書いた内容がブラウザに反映される（spec 0028）。
