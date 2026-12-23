@@ -8,7 +8,7 @@
 2. `<C-q>` で結果を quickfix に送る
 3. `:cdo s/foo/bar/gc | update` で置換して保存する
 
-telescope の live_grep は `.gitignore` を守るので、`node_modules` や `dist` は対象にならない。
+telescope の live_grep は `.gitignore` を守るので、`node_modules` や `dist` は対象にならない。隠しファイル（`.github/` など）も探すときは `,f/` を使う（ファイル名で探すなら `,f<Space>`）。
 
 ## `:grep` で検索する
 
