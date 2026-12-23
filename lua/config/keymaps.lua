@@ -108,33 +108,6 @@ end, { desc = "Add line to quickfix" })
 -- :Markview Toggle（大文字）は整形しているすべてのバッファを切り替えるので、今のバッファだけの toggle を使う
 vim.keymap.set("n", "<localleader>mv", "<cmd>Markview toggle<CR>", { desc = "Toggle Markdown view" })
 
--- 今の窓で leaf（ターミナルの Markdown ビューア）を開いて今のファイルを見る（spec 0021）。leaf の q で終わると戻る
--- :terminal のあとはノーマルモードなので、キーが leaf に届くように startinsert でターミナルモードに入る
--- パスはシェルに渡るので shellescape する。%:p のままだと [context] のような名前を zsh がグロブと見てしまう
--- 終わったあと任せにすると「[Process exited]」で止まり、次のキーでバッファごと窓が閉じるので、TermClose で元のバッファに戻す（spec 0024）
-vim.keymap.set("n", "<localleader>mp", function()
-  local src = vim.api.nvim_get_current_buf()
-  vim.cmd.terminal("leaf --watch " .. vim.fn.shellescape(vim.fn.expand("%:p")))
-  local term = vim.api.nvim_get_current_buf()
-  vim.api.nvim_create_autocmd("TermClose", {
-    buffer = term,
-    once = true,
-    callback = function()
-      vim.schedule(function()
-        for _, win in ipairs(vim.fn.win_findbuf(term)) do
-          if vim.api.nvim_buf_is_valid(src) then
-            vim.api.nvim_win_set_buf(win, src)
-          end
-        end
-        if vim.api.nvim_buf_is_valid(term) then
-          vim.api.nvim_buf_delete(term, { force = true })
-        end
-      end)
-    end,
-  })
-  vim.cmd.startinsert()
-end, { desc = "Open leaf preview" })
-
 -- テンプレートを選んでノートを作る（spec 0014）
 vim.keymap.set("n", "<localleader>nn", function()
   require("custom.note").new()
