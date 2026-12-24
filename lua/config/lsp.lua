@@ -83,15 +83,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local client = assert(vim.lsp.get_client_by_id(event.data.client_id))
     -- 補完は本体機能。入力中に自動で候補を出し、<C-y> で確定する
     if client:supports_method("textDocument/completion") then
-      -- autotrigger はサーバーの triggerCharacters（. や : など）でしか出ないので、名前の文字を足して 1 文字ごとに出す（spec 0029）
-      local provider = client.server_capabilities.completionProvider
-      provider.triggerCharacters = provider.triggerCharacters or {}
-      -- LspAttach はバッファごとに走るので、足すのは 1 回だけにする
-      if not vim.list_contains(provider.triggerCharacters, "a") then
-        for c in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):gmatch(".") do
-          table.insert(provider.triggerCharacters, c)
-        end
-      end
       vim.lsp.completion.enable(true, client.id, event.buf, { autotrigger = true })
     end
 
